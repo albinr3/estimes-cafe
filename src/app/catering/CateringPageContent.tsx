@@ -89,6 +89,12 @@ const CATERING_PLATTERS: CateringCategory[] = [
         description: "Savory grilled lean turkey bacon strips.",
       },
       {
+        name: "Savory Breakfast Sausage",
+        halfPrice: "$70",
+        fullPrice: "$130",
+        description: "Savory grilled breakfast sausage patties seasoned with classic herbs and spices.",
+      },
+      {
         name: "Seasoned Home Fries",
         halfPrice: "$55",
         fullPrice: "$100",

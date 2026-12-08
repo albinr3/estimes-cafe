@@ -37,6 +37,10 @@
 - Half Tray — $80
 - Full Tray — $150
 
+### Sausage
+- Half Tray — $70
+- Full Tray — $130
+
 ### Home Fries
 - Half Tray — $55
 - Full Tray — $100

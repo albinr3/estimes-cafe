@@ -720,12 +720,503 @@
       border: 2px solid rgba(255, 255, 255, 0.2);
     }
 
-    @media (max-width: 860px) {
+    .section-2-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .section-2-list > div {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-2-content p {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .section-2-check {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    @media screen and (max-width: 860px) {
       .kpi-row { grid-template-columns: repeat(2, 1fr); }
       .grid-2, .grid-3, .tasks-grid, .featured-tasks-grid { grid-template-columns: 1fr; }
       .highlight-grid { grid-template-columns: 1fr; }
       .content { padding: 20px; }
       .top-bar { padding: 20px; }
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 8mm 8mm 8mm 8mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        box-sizing: border-box !important;
+      }
+
+      html, body {
+        background-color: #f3efe6 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-font-smoothing: antialiased;
+        font-size: 11.5px !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        border: 1px solid var(--border) !important;
+        overflow: visible !important;
+      }
+
+      .top-bar {
+        border-radius: 8px 8px 0 0 !important;
+        padding: 18px 24px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+
+      .brand-wrap {
+        display: flex !important;
+        align-items: center !important;
+        gap: 14px !important;
+      }
+
+      .brand-logo-img {
+        width: 52px !important;
+        height: 52px !important;
+      }
+
+      .brand-group h1 {
+        font-size: 20px !important;
+        margin-bottom: 2px !important;
+      }
+
+      .brand-badge {
+        font-size: 10px !important;
+        padding: 2px 8px !important;
+      }
+
+      .brand-sub {
+        font-size: 11px !important;
+      }
+
+      .meta-box {
+        text-align: right !important;
+        white-space: nowrap !important;
+      }
+
+      .meta-badge {
+        font-size: 11px !important;
+        padding: 3px 10px !important;
+      }
+
+      .meta-location {
+        font-size: 10.5px !important;
+      }
+
+      .meta-agency {
+        font-size: 10px !important;
+      }
+
+      .content {
+        padding: 18px 24px !important;
+      }
+
+      /* 4-Column KPI Row */
+      .kpi-row {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .kpi-card {
+        padding: 12px 14px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .kpi-header {
+        font-size: 10.5px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .kpi-number {
+        font-size: 20px !important;
+        margin-bottom: 4px !important;
+      }
+
+      .kpi-number-sub {
+        font-size: 11px !important;
+      }
+
+      .kpi-sub {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+      }
+
+      .kpi-breakdown-row {
+        font-size: 10px !important;
+      }
+
+      .kpi-delta {
+        font-size: 9px !important;
+        margin-top: 5px !important;
+        padding: 2px 6px !important;
+      }
+
+      /* Highlight Card */
+      .highlight-card {
+        padding: 14px 18px !important;
+        margin-bottom: 0 !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .highlight-card h3 {
+        font-size: 13.5px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .highlight-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px 16px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+
+      /* Headings */
+      .section-title {
+        font-size: 13.5px !important;
+        margin: 12px 0 8px 0 !important;
+        padding-bottom: 4px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .section-title:first-of-type {
+        margin-top: 0 !important;
+      }
+
+      /* Grids */
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+
+      .grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      /* Panels */
+      .panel {
+        padding: 10px 12px !important;
+        margin-bottom: 10px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .panel-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+      }
+
+      .panel-title {
+        font-size: 11.5px !important;
+      }
+
+      .panel p {
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 8px !important;
+      }
+
+      /* Tables */
+      table {
+        font-size: 9.5px !important;
+      }
+
+      th {
+        padding: 5px 7px !important;
+        font-size: 9px !important;
+      }
+
+      td {
+        padding: 5px 7px !important;
+        font-size: 9.5px !important;
+      }
+
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .pill {
+        font-size: 9px !important;
+        padding: 2px 5px !important;
+      }
+
+      .notice-box {
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
+        border-radius: 6px !important;
+        font-size: 10px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .notice-title {
+        font-size: 10.5px !important;
+        margin-bottom: 2px !important;
+      }
+
+      .notice-desc {
+        font-size: 9.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      .section-2-list {
+        gap: 5px !important;
+        font-size: 9.2px !important;
+        line-height: 1.3 !important;
+      }
+
+      .section-2-list > div {
+        padding-bottom: 4px !important;
+      }
+
+      .section-2-content p {
+        font-size: 9.2px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .section-2-check {
+        margin-top: 8px !important;
+        padding: 5px 8px !important;
+        font-size: 9.2px !important;
+      }
+
+      /* GBP Charts */
+      .chart-proof-card {
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .chart-proof-header {
+        padding: 7px 10px !important;
+        font-size: 11px !important;
+      }
+
+      .chart-proof-img {
+        padding: 6px !important;
+      }
+
+      .chart-proof-meta {
+        padding: 7px 10px !important;
+        font-size: 9.5px !important;
+        line-height: 1.35 !important;
+      }
+
+      /* Geo-Grid Cards */
+      .geogrid-card {
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .geogrid-header {
+        padding: 8px 12px !important;
+      }
+
+      .geogrid-title {
+        font-size: 11.5px !important;
+      }
+
+      .geogrid-img-wrapper {
+        padding: 6px !important;
+      }
+
+      .geogrid-caption {
+        padding: 8px 12px !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+      }
+
+      /* Section 5: Tasks */
+      .tasks-page-section {
+        background: #171d10 !important;
+        padding: 20px 24px !important;
+        margin-top: 14px !important;
+        border-radius: 8px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .tasks-header {
+        padding-bottom: 10px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .tasks-title-group h2 {
+        font-size: 17px !important;
+      }
+
+      .tasks-title-group p {
+        font-size: 11px !important;
+      }
+
+      .tasks-badge {
+        font-size: 10.5px !important;
+        padding: 4px 10px !important;
+      }
+
+      .featured-tasks-section {
+        padding: 14px 16px !important;
+        margin-bottom: 14px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .featured-tasks-title {
+        font-size: 13px !important;
+      }
+
+      .featured-tasks-subtitle {
+        font-size: 10.5px !important;
+      }
+
+      .featured-tasks-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .featured-task-card {
+        padding: 10px 12px !important;
+        border-radius: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .featured-card-title {
+        font-size: 11.5px !important;
+        margin-bottom: 4px !important;
+      }
+
+      .featured-card-desc {
+        font-size: 10px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .featured-card-impact {
+        font-size: 9.5px !important;
+        padding: 5px 8px !important;
+      }
+
+      .tasks-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        break-inside: auto !important;
+      }
+
+      .task-col-header {
+        font-size: 11px !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .task-item {
+        padding: 7px 9px !important;
+        margin-bottom: 5px !important;
+        border-radius: 5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .task-item-title {
+        font-size: 10.5px !important;
+        margin-bottom: 2px !important;
+      }
+
+      .task-item-desc {
+        font-size: 9.5px !important;
+        line-height: 1.3 !important;
+      }
+
+      .tasks-footer-bar {
+        margin-top: 14px !important;
+        padding-top: 8px !important;
+        font-size: 9.5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .footer {
+        padding: 12px 24px !important;
+        font-size: 10px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Explicit Page Break Classes */
+      .page-break-before {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      .page-break-after {
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+
+      #imageModal {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -825,7 +1316,7 @@
       </div>
 
       <!-- HIGHLIGHT BANNER: CLEAN & FACTUAL -->
-      <div class="highlight-card">
+      <div class="highlight-card page-break-after">
         <h3>Key Highlights for September 2026</h3>
         <ul class="highlight-grid">
           <li>
@@ -848,7 +1339,7 @@
 
       <!-- SECTION 1: EXECUTIVE SUMMARY TABLE -->
       <div class="section-title">1. Executive Summary of Performance & Delivery (September 2026)</div>
-      <div class="panel" style="margin-bottom: 24px;">
+      <div class="panel" style="margin-bottom: 12px;">
         <div class="table-responsive" style="margin-bottom: 0;">
           <table>
             <thead>
@@ -941,27 +1432,27 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="grid-2" style="margin-bottom: 14px;">
         <!-- Technical Foundation Delivered -->
         <div class="panel" style="margin-bottom: 0;">
           <div class="panel-header">
             <span class="panel-title">Core Engineering & On-Page Deliverables</span>
             <span class="pill pill-green">Completed in Sept</span>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45;">
-            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+          <div class="section-2-list">
+            <div>
               <strong style="color: var(--dark);">1. Full Schema JSON-LD Structured Data:</strong><br>
               Engineered semantic markup for <code>Restaurant</code>, <code>Menu</code>, <code>CateringService</code>, and <code>LocalBusiness</code> so Google and search crawlers recognize cuisine type, operating hours, and location.
             </div>
-            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+            <div>
               <strong style="color: var(--dark);">2. Clean Indexation & Sitemap Restructuring:</strong><br>
               Generated an automated XML sitemap, purged obsolete crawl directives, resolved trailing slash canonicalization, and set single-hop HTTP to HTTPS redirection.
             </div>
-            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+            <div>
               <strong style="color: var(--dark);">3. Private Events & Catering Funnels:</strong><br>
               Built dedicated conversion pages for <em>/catering</em> and <em>/private-events</em>, with mobile action bars and inquiry forms for party trays and event bookings.
             </div>
-            <div>
+            <div style="border-bottom: none; padding-bottom: 0;">
               <strong style="color: var(--dark);">4. Commercial H1/H2 Hierarchy & Meta Optimization:</strong><br>
               Updated metadata and semantic headers across core pages to target local searches for breakfast, weekend brunch, and lunch.
             </div>
@@ -970,25 +1461,25 @@
 
         <!-- Strategy Takeaway -->
         <div class="panel" style="margin-bottom: 0; background: var(--light-bg); border-left: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
+          <div class="section-2-content">
             <div class="panel-header" style="border-bottom: 1px solid rgba(79, 94, 45, 0.2);">
               <span class="panel-title" style="color: var(--primary-dark);">Crawlable Architecture for Menu and Catering</span>
             </div>
-            <p style="font-size: 12px; color: var(--slate); line-height: 1.55; margin-bottom: 14px;">
+            <p>
               Unlike restaurant websites that rely on static PDF menus, the new Estime’s Café platform was built with live, crawlable HTML text for every dish and drink.
             </p>
-            <p style="font-size: 12px; color: var(--slate); line-height: 1.55;">
+            <p>
               This enables search engines to index individual menu items like <em>"creole shrimp and grits"</em>, <em>"amaretto brioche french toast"</em>, and <em>"catfish sandwich"</em>, while catering packages are structured to capture event inquiries across Middlesex and Union counties.
             </p>
           </div>
-          <div style="margin-top: 14px; padding: 10px 14px; background: #ffffff; border-radius: 6px; border: 1px solid var(--border); font-size: 11.5px; color: var(--primary-dark); font-weight: 600;">
+          <div class="section-2-check">
             ✓ All technical SEO assets fully deployed and verified for October production traffic.
           </div>
         </div>
       </div>
 
       <!-- SECTION 3: LOCAL CUSTOMER DEMAND & GOOGLE MAPS TRAFFIC -->
-      <div class="section-title">3. Google Business Profile Verified Performance (September 2026)</div>
+      <div class="section-title page-break-before">3. Google Business Profile Verified Performance (September 2026)</div>
 
       <!-- PROMINENT REVIEWS SCORECARD -->
       <div style="background: linear-gradient(135deg, #18200f 0%, #293418 100%); color: #ffffff; border-radius: 12px; padding: 22px 26px; margin-bottom: 24px; border: 1px solid rgba(180, 147, 85, 0.4); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);">
@@ -1150,7 +1641,7 @@
       </div>
 
       <!-- SECTION 4: GEO-GRID LOCAL 3-PACK RANKING SCANS -->
-      <div class="section-title">4. Local 3-Pack Geo-Grid Rankings</div>
+      <div class="section-title page-break-before">4. Local 3-Pack Geo-Grid Rankings</div>
       <p style="font-size: 12.5px; color: var(--slate); margin-bottom: 18px; line-height: 1.45;">
         GPS rank scans measuring Estime's Café’s visibility across Middlesex and Union counties. The green pins (ranks 1, 2, and 3) indicate where Estime's Café appears in Google's Local 3-Pack on mobile searches.
       </p>
@@ -1206,45 +1697,41 @@
         </div>
       </div>
 
-      <!-- 2-Card Grid: Catering Brunch & Catering Lunch -->
-      <div class="grid-2" style="margin-bottom: 24px;">
-        <!-- Card 4: Catering Brunch (Local 3-Pack) -->
-        <div class="geogrid-card">
-          <div class="geogrid-header">
-            <div class="geogrid-title">
-              "catering brunch near me" (10.4-Mile Grid)
-            </div>
-            <span class="pill pill-gold">Rank #1 in Select Localities</span>
+      <!-- Catering Brunch & Catering Lunch: Full Width Prominence on Page 5 -->
+      <div class="geogrid-card page-break-before" style="margin-bottom: 20px;">
+        <div class="geogrid-header">
+          <div class="geogrid-title">
+            "catering brunch near me" (10.4-Mile Grid)
           </div>
-          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-catering-brunch-3pack.png')">
-            <img src="./report-assets/geogrid-catering-brunch-3pack.png" alt="Geo-grid catering brunch 3-pack">
-          </div>
-          <div class="geogrid-caption">
-            <strong>Catering Visibility:</strong> Holds the <strong>#1 position in select localities</strong> in the Local 3-Pack and expanded top-3 reach to 3 nodes across a 10.4-mile grid for parties and family gatherings.
-          </div>
+          <span class="pill pill-gold">Rank #1 in Select Localities</span>
         </div>
+        <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-catering-brunch-3pack.png')">
+          <img src="./report-assets/geogrid-catering-brunch-3pack.png" alt="Geo-grid catering brunch 3-pack">
+        </div>
+        <div class="geogrid-caption">
+          <strong>Catering Visibility:</strong> Holds the <strong>#1 position in select localities</strong> in the Local 3-Pack and expanded top-3 reach to 3 nodes across a 10.4-mile grid for parties and family gatherings.
+        </div>
+      </div>
 
-        <!-- Card 5: Catering Lunch (Google Maps) -->
-        <div class="geogrid-card">
-          <div class="geogrid-header">
-            <div class="geogrid-title">
-              "catering lunch near me" (13.7-Mile Grid)
-            </div>
-            <span class="pill pill-green">Rank #1 in Select Localities</span>
+      <div class="geogrid-card" style="margin-bottom: 24px;">
+        <div class="geogrid-header">
+          <div class="geogrid-title">
+            "catering lunch near me" (13.7-Mile Grid)
           </div>
-          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-catering-lunch-maps.png')">
-            <img src="./report-assets/geogrid-catering-lunch-maps.png" alt="Geo-grid catering lunch maps">
-          </div>
-          <div class="geogrid-caption">
-            <strong>Regional Reach:</strong> Maintained <strong>Rank #1 in select localities</strong> across a 13.7-mile grid covering corporate office catering across North and Central New Jersey.
-          </div>
+          <span class="pill pill-green">Rank #1 in Select Localities</span>
+        </div>
+        <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-catering-lunch-maps.png')">
+          <img src="./report-assets/geogrid-catering-lunch-maps.png" alt="Geo-grid catering lunch maps">
+        </div>
+        <div class="geogrid-caption">
+          <strong>Regional Reach:</strong> Maintained <strong>Rank #1 in select localities</strong> across a 13.7-mile grid covering corporate office catering across North and Central New Jersey.
         </div>
       </div>
 
     </div><!-- /content -->
 
     <!-- SECTION 5: TECHNICAL ACTION LOG (BONSAI PLATFORM - DARK STYLING) -->
-    <div class="tasks-page-section">
+    <div class="tasks-page-section page-break-before">
       <div class="tasks-header">
         <div class="tasks-title-group">
           <h2>
@@ -1256,7 +1743,7 @@
       </div>
 
       <!-- FEATURED SECTION: TOP 4 STRATEGIC MILESTONES -->
-      <div class="featured-tasks-section">
+      <div class="featured-tasks-section page-break-after">
         <div class="featured-tasks-header">
           <div class="featured-tasks-title">
             Four Key Strategic Accomplishments in September
