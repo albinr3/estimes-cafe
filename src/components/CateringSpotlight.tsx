@@ -73,7 +73,7 @@ export default function CateringSpotlight() {
                 href="/catering/"
                 className="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-gold-light text-brand-text px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-md"
               >
-                <span>View Full Catering Menu</span>
+                <span>Breakfast &amp; Brunch Catering</span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
 

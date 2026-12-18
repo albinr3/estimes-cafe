@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estime's Café - Monthly Performance Report (November 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --primary: #c29b38;
+      --primary-dark: #9e7d23;
+      --primary-light: #fef9e7;
+      --gold: #c29b38;
+      --gold-dark: #9e7d23;
+      --gold-light: #fef9e7;
+      --dark: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --light-bg: #f8fafc;
+      --cream: #fef9e7;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #8b5cf6;
+      --purple-light: #ede9fe;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate);
+      background-color: #f1f5f9;
+      line-height: 1.5;
+      font-size: 13.5px;
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 28px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo-img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      padding: 3px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .brand-group h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .meta-box {
+      text-align: right;
+    }
+
+    .meta-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .meta-location {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .meta-agency {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* Content Area */
+    .content {
+      padding: 36px;
+    }
+
+    /* 4 Big KPI Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .kpi-card.gold { border-top: 4px solid var(--primary); }
+    .kpi-card.success { border-top: 4px solid var(--success); }
+    .kpi-card.blue { border-top: 4px solid var(--blue); }
+    .kpi-card.amber { border-top: 4px solid var(--amber); }
+
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-number-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--slate);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .kpi-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .kpi-card.gold .kpi-delta { background: var(--primary-light); color: var(--primary-dark); }
+    .kpi-card.success .kpi-delta { background: var(--success-light); color: var(--success); }
+    .kpi-card.blue .kpi-delta { background: var(--blue-light); color: var(--blue); }
+    .kpi-card.amber .kpi-delta { background: var(--amber-light); color: var(--amber); }
+
+    /* Highlight Banner */
+    .highlight-card {
+      background: linear-gradient(135deg, #fef9e7 0%, #ffffff 100%);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .highlight-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+      list-style: none;
+    }
+
+    .highlight-grid li {
+      font-size: 12.5px;
+      color: var(--slate);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .highlight-grid li::before {
+      content: "•";
+      color: var(--primary);
+      font-size: 18px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 32px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Panels & Tables */
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--light-bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafafa;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .pill-blue { background: #e0f2fe; color: #0369a1; }
+    .pill-gold { background: #fef3c7; color: #b45309; }
+    .pill-amber { background: #fee2e2; color: #b91c1c; }
+    .pill-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Notice / Formal Alert Box */
+    .notice-box {
+      background: #fef9e7;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .notice-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 5px;
+    }
+
+    .notice-desc {
+      font-size: 11.8px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* Verification Charts Grid (Section 4) */
+    .chart-proof-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .chart-proof-header {
+      padding: 10px 14px;
+      background: var(--light-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .chart-proof-img {
+      padding: 8px;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .chart-proof-img img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+    }
+
+    .chart-proof-meta {
+      padding: 10px 14px;
+      font-size: 11px;
+      color: var(--slate);
+      line-height: 1.4;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      flex-grow: 1;
+    }
+
+    /* Geo-Grid Cards */
+    .geogrid-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .geogrid-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .geogrid-header {
+      padding: 12px 14px;
+      background: var(--light-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .geogrid-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .geogrid-img-wrapper {
+      padding: 10px;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .geogrid-img-wrapper img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .geogrid-img-wrapper img:hover {
+      transform: scale(1.015);
+    }
+
+    .geogrid-caption {
+      padding: 12px 14px;
+      font-size: 11.5px;
+      color: var(--slate);
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+      background: #ffffff;
+      flex-grow: 1;
+    }
+
+    /* SECTION 6: OPERATIONS & GROWTH LEDGER (BONSAI PLATFORM - DARK STYLING) */
+    .tasks-page-section {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 32px 30px;
+      margin-top: 36px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    .tasks-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tasks-title-group h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tasks-title-group p {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .tasks-badge {
+      background: linear-gradient(135deg, #c29b38 0%, #9e7d23 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(194, 155, 56, 0.3);
+    }
+
+    .featured-tasks-section {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .featured-tasks-header {
+      margin-bottom: 16px;
+    }
+
+    .featured-tasks-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .featured-tasks-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .featured-tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .featured-task-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .featured-pillar-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .featured-effort-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(194, 155, 56, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(194, 155, 56, 0.3);
+      font-weight: 600;
+    }
+
+    .featured-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .featured-card-desc {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .featured-card-impact {
+      font-size: 11px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #fbbf24;
+      padding: 8px 10px;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.4;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .task-col-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .task-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .task-item-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .task-check {
+      color: #4ade80;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .task-item-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.4;
+      padding-left: 16px;
+    }
+
+    .tasks-footer-bar {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 24px 36px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Zoom Modal */
+    #imageModal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    #imageModal img {
+      max-width: 92%;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 860px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-4, .tasks-grid, .featured-tasks-grid { grid-template-columns: 1fr; }
+      .highlight-grid { grid-template-columns: 1fr; }
+      .content { padding: 20px; }
+      .top-bar { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP BAR: ESTIME'S CAFÉ -->
+    <div class="top-bar">
+      <div class="brand-wrap">
+        <img src="./report-assets/estimes-cafe-logo.webp" alt="Estime's Café Logo" class="brand-logo-img">
+        <div class="brand-group">
+          <h1>
+            ESTIME’S CAFÉ
+            <span class="brand-badge">Monthly Report</span>
+          </h1>
+          <div class="brand-sub">Breakfast, Brunch & Handcrafted Lunch | Local Foot Traffic, Google Maps & Diner Growth</div>
+        </div>
+      </div>
+      <div class="meta-box">
+        <span class="meta-badge">November 2026</span>
+        <div class="meta-location">238 Inman Ave, Colonia, NJ 07067 | (732) 669-7581</div>
+        <div class="meta-agency">Prepared by <strong>iSearch Digital</strong></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- 4 TOP KPI CARDS: WHAT ACTUALLY MATTERS TO ESTIME'S CAFÉ -->
+      <div class="kpi-row">
+        <!-- 1. Diners at the Door (GPS Directions) -->
+        <div class="kpi-card blue">
+          <div class="kpi-header">
+            <span>🚗 Driving Directions (GPS)</span>
+          </div>
+          <div class="kpi-number">
+            441 <span class="kpi-number-sub">GPS routes</span>
+          </div>
+          <div class="kpi-sub">
+            Real customers tapping "Directions" in Google Maps to drive directly to <strong>238 Inman Ave, Colonia</strong>.<br>
+            Average of <strong>14.7 driving parties daily</strong> arriving directly at the café.
+          </div>
+          <span class="kpi-delta">+6.8% vs. October (413)</span>
+        </div>
+
+        <!-- 2. Customer Phone Calls -->
+        <div class="kpi-card success">
+          <div class="kpi-header">
+            <span>📞 Customer Phone Calls</span>
+          </div>
+          <div class="kpi-number">
+            208 <span class="kpi-number-sub">total calls</span>
+          </div>
+          <div class="kpi-sub" style="margin-bottom: 4px;">
+            <div class="kpi-breakdown-row">
+              <span>Google Maps Inbound:</span>
+              <strong>127 calls in Nov</strong>
+            </div>
+            <div class="kpi-breakdown-row">
+              <span>Website Inbound:</span>
+              <strong>81 calls in Nov</strong>
+            </div>
+            <div style="font-size: 10.5px; color: var(--muted); margin-top: 3px;">
+              Hungry diners calling about weekend brunch tables, takeout orders, and holiday catering.
+            </div>
+          </div>
+          <span class="kpi-delta">+34.2% vs. October (155)</span>
+        </div>
+
+        <!-- 3. Digital Menu Views -->
+        <div class="kpi-card gold">
+          <div class="kpi-header">
+            <span>🍽️ Digital Menu Views</span>
+          </div>
+          <div class="kpi-number">
+            1,296 <span class="kpi-number-sub">menu views</span>
+          </div>
+          <div class="kpi-sub">
+            Customers exploring signature dishes:<br>
+            • <strong>227 in-profile Google menu views</strong><br>
+            • <strong>1,069 digital menu page views</strong> on website (+268.6% surge)<br>
+            • Driven by strong demand for breakfast, brunch &amp; catering options.
+          </div>
+          <span class="kpi-delta">+122.3% vs. October (583)</span>
+        </div>
+
+        <!-- 4. Potential Online Delivery & High-Ticket Leads -->
+        <div class="kpi-card amber">
+          <div class="kpi-header">
+            <span>🛍️ Potential Takeout Orders &amp; Leads</span>
+          </div>
+          <div class="kpi-number">
+            43 <span class="kpi-number-sub">potential orders &amp; leads</span>
+          </div>
+          <div class="kpi-sub">
+            Outbound order clicks &amp; high-value inquiries:<br>
+            • <strong>35 potential takeout orders</strong> (outbound clicks to DoorDash 17, Uber Eats 13, Grubhub 5)<br>
+            • <strong>8 event &amp; contact inquiries</strong>: 2 private event forms, 4 contact forms &amp; 2 direct email inquiries.
+          </div>
+          <span class="kpi-delta">+22.9% vs. October (35)</span>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHT BANNER: BUSINESS-FIRST EXECUTIVE TAKEAWAYS -->
+      <div class="highlight-card">
+        <h3>🚀 Key Performance Highlights (November 2026)</h3>
+        <ul class="highlight-grid">
+          <li>
+            <strong>Record In-Person Foot Traffic (+6.8% GPS Growth):</strong> Turn-by-turn driving directions climbed from 413 in October to <strong>441 GPS routes in November</strong> (nearly 15 vehicles per day guided to 238 Inman Ave), while Google Maps website clicks surged <strong>+16.2% to 524</strong>.
+          </li>
+          <li>
+            <strong>Local 3-Pack &amp; Maps Footprint Expansion:</strong> Across Middlesex &amp; Union counties, Estime’s Café expanded to <strong>5 Local 3-Pack pins for "brunch near me"</strong> (from 1 in Aug), <strong>4 Local 3-Pack pins for "catering brunch near me"</strong> (with #1 rank in Colonia), <strong>7 top-3 pins for "restaurants"</strong>, and <strong>7 top-3 pins for "breakfast near me"</strong>.
+          </li>
+          <li>
+            <strong>208 Phone Calls (+34.2%) &amp; 35 Potential Delivery Orders (+45.8%):</strong> Customer actions accelerated across every channel: <strong>208 total calls</strong> (127 via Google Maps + 81 via website), <strong>35 potential online orders</strong> (outbound clicks to DoorDash/Uber Eats/Grubhub), and <strong>8 event &amp; contact inquiries</strong>.
+          </li>
+          <li>
+            <strong>39 Keyword-Optimized GBP Services &amp; Holiday Readiness:</strong> Deployed <strong>39 search-optimized services</strong> across 6 Google Profile categories, refreshed GBP description &amp; holiday hours, implemented anti-bot protection, and prepared our Google Ads &amp; Woodbridge SEO expansion roadmap.
+          </li>
+        </ul>
+      </div>
+
+      <!-- SECTION 1: EXECUTIVE SUMMARY TABLE -->
+      <div class="section-title">1. 📊 Executive Summary: What Drove Customers & Revenue (November 2026)</div>
+      <div class="panel" style="margin-bottom: 24px;">
+        <div class="table-responsive" style="margin-bottom: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 20%;">Business Channel</th>
+                <th style="width: 25%;">Customer Action Tracked</th>
+                <th style="width: 18%;">November 2026 Total</th>
+                <th style="width: 27%;">Business Impact & Growth</th>
+                <th style="width: 10%; text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- 1. Google Business Profile Navigation -->
+              <tr>
+                <td><strong>In-Person Foot Traffic</strong></td>
+                <td>Driving Directions (GPS Routes)</td>
+                <td><strong style="color: var(--blue); font-size: 14px;">441 GPS routes</strong></td>
+                <td><strong>+6.8% vs. October</strong> (up from 413 in Oct); 14.7 customer vehicles guided straight to 238 Inman Ave daily</td>
+                <td style="text-align: center;"><span class="pill pill-green">Record High</span></td>
+              </tr>
+
+              <!-- 2. Phone Calls -->
+              <tr>
+                <td><strong>Customer Phone Inquiries</strong></td>
+                <td>Total Phone Calls (Maps + Web)</td>
+                <td><strong style="color: var(--success); font-size: 14px;">208 calls</strong></td>
+                <td><strong>127 calls from Google Maps (+25.7%) + 81 from Website (+50.0%)</strong>; diners calling about tables, takeout, and catering</td>
+                <td style="text-align: center;"><span class="pill pill-green">+34.2% MoM</span></td>
+              </tr>
+
+              <!-- 3. Digital Menu Views -->
+              <tr>
+                <td><strong>Menu Exploration</strong></td>
+                <td>Google & Website Menu Views</td>
+                <td><strong style="color: var(--gold-dark); font-size: 14px;">1,296 views</strong></td>
+                <td><strong>227 in Google + 1,069 on website /menu/</strong> (website menu views surged <strong>+268.6%</strong> over October's 290)</td>
+                <td style="text-align: center;"><span class="pill pill-gold">+122.3% MoM</span></td>
+              </tr>
+
+              <!-- 4. Potential Online Takeout Orders -->
+              <tr>
+                <td><strong>Delivery &amp; Takeout</strong></td>
+                <td>Potential Online Orders (Platform Clicks)</td>
+                <td><strong style="color: var(--blue); font-size: 14px;">35 potential orders</strong></td>
+                <td><strong>+45.8% vs. October</strong> (up from 24); outbound order clicks to <strong>DoorDash (17)</strong>, <strong>Uber Eats (13)</strong>, and <strong>Grubhub (5)</strong></td>
+                <td style="text-align: center;"><span class="pill pill-green">+45.8% MoM</span></td>
+              </tr>
+
+              <!-- 5. High-Ticket Inquiries -->
+              <tr>
+                <td><strong>Events & Catering</strong></td>
+                <td>Private Dinners, Contact & Email Leads</td>
+                <td><strong style="color: var(--primary-dark); font-size: 14px;">8 inquiries</strong></td>
+                <td><strong>2 private event forms</strong> + <strong>4 contact/event forms</strong> + <strong>2 direct email inquiries</strong> (plus 9 catering form starts)</td>
+                <td style="text-align: center;"><span class="pill pill-gold">High Margin</span></td>
+              </tr>
+
+              <!-- 6. Review & Reputation -->
+              <tr>
+                <td><strong>Customer Trust & Reviews</strong></td>
+                <td>Monthly Reviews & Reputation</td>
+                <td><strong style="color: var(--success); font-size: 14px;">+5 new reviews (611 total)</strong></td>
+                <td><strong>+5 new verified reviews in November (vs. 2 in Oct)</strong>, maintaining a 4.8★ rating with <strong>88% positive diner sentiment</strong></td>
+                <td style="text-align: center;"><span class="pill pill-green">+150% Pace</span></td>
+              </tr>
+
+              <!-- 7. Google Search Console -->
+              <tr>
+                <td><strong>Organic Search Visibility</strong></td>
+                <td>Google Search Console (GSC)</td>
+                <td><strong style="color: var(--primary); font-size: 14px;">15,120 impr. / 671 clicks</strong></td>
+                <td><strong>+15.3% click growth (4.44% CTR, pos. 11.4)</strong>; 326 branded clicks + 80 discovery clicks + 265 privacy-filtered local clicks</td>
+                <td style="text-align: center;"><span class="pill pill-green">+15.3% Clicks</span></td>
+              </tr>
+
+              <!-- 8. Local Discovery & Maps Reach -->
+              <tr>
+                <td><strong>Local Profile Discovery</strong></td>
+                <td>Google Search & Maps Views</td>
+                <td><strong style="color: var(--primary); font-size: 14px;">14,845 views</strong></td>
+                <td><strong>8,603 views on mobile Google Search (+3.3%)</strong> + 4,989 on mobile Maps + 1,253 desktop; 91.6% mobile local discovery</td>
+                <td style="text-align: center;"><span class="pill pill-blue">524 Site Clicks</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 2: GOOGLE SEARCH CONSOLE: BRANDED VS NON-BRANDED SEARCH -->
+      <div class="section-title">2. 🔍 Google Search Console: Branded vs. Non-Branded (Discovery) Search</div>
+      <p style="font-size: 13px; color: var(--slate); margin-bottom: 16px;">
+        Here is how our Google organic search traffic broke down in November: <strong>Branded Searches</strong> come from diners specifically searching for Estime's Café by name. <strong>Non-Branded (Discovery) Searches</strong> capture diners searching for breakfast, brunch, lunch, and nearby dining without knowing Estime's beforehand. <strong>Privacy-Filtered Queries</strong> represent hyper-local long-tail searches where Google withholds the exact keyword text under its official privacy threshold.
+      </p>
+
+      <!-- SEARCH CONSOLE TOTAL RECONCILIATION BAR (INCLUDING PRIVACY-FILTERED CLICKS) -->
+      <div style="background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <strong style="color: var(--dark); font-size: 13px;">📊 Total Google Search Console Traffic: 671 Clicks (15,120 Impressions)</strong>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Overall organic click-through rate: <strong>4.44% CTR</strong> (+0.49 pts vs. Oct) | Average ranking position: <strong>11.4</strong> across all local Google searchers in November</div>
+          </div>
+          <span class="pill pill-green">November 2026 Verified Data</span>
+        </div>
+
+        <!-- 3-Way Distribution Strip -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font-size: 11.5px;">
+          <div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); border-left: 3px solid var(--primary);">
+            <div style="font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700;">🏷️ Branded Clicks</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--dark); margin: 3px 0 1px;">326 <span style="font-size: 11px; font-weight: 600; color: var(--primary);">(48.6%)</span></div>
+            <div style="font-size: 10.5px; color: var(--muted);">Direct searches for Estime's Café (+31.5% MoM)</div>
+          </div>
+
+          <div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); border-left: 3px solid var(--blue);">
+            <div style="font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700;">🎯 Discovery Clicks</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--dark); margin: 3px 0 1px;">80 <span style="font-size: 11px; font-weight: 600; color: var(--blue);">(11.9%)</span></div>
+            <div style="font-size: 10.5px; color: var(--muted);">Breakfast, brunch, diner & local restaurants</div>
+          </div>
+
+          <div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); border-left: 3px solid #8b5cf6;">
+            <div style="font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700;">🔒 Google Privacy Clicks</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--dark); margin: 3px 0 1px;">265 <span style="font-size: 11px; font-weight: 600; color: #8b5cf6;">(39.5%)</span></div>
+            <div style="font-size: 10.5px; color: var(--muted);">Withheld by Google for user privacy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Branded vs Non-Branded Panels -->
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <!-- Panel A: Branded Searches -->
+        <div class="panel" style="border-top: 3px solid var(--primary); margin-bottom: 0;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">🏷️ Branded Searches (Direct Demand)</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Searches containing "Estime", "Estime's", or our official name</div>
+            </div>
+            <span class="pill pill-gold">326 Clicks (48.6%)</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 14px;">
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Impressions</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--dark);">1,738</div>
+            </div>
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Avg CTR</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--success);">18.76%</div>
+            </div>
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Avg Position</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--dark);">2.7</div>
+            </div>
+          </div>
+
+          <div class="table-responsive" style="margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Branded Search Query</th>
+                  <th>Clicks</th>
+                  <th>Impr.</th>
+                  <th>CTR</th>
+                  <th>Pos.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>estimes cafe</strong></td>
+                  <td><strong>156</strong></td>
+                  <td>474</td>
+                  <td>32.91%</td>
+                  <td><span class="pill pill-green">1.1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estime's cafe</strong></td>
+                  <td><strong>60</strong></td>
+                  <td>270</td>
+                  <td>22.22%</td>
+                  <td><span class="pill pill-green">2.0</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estime cafe</strong></td>
+                  <td><strong>44</strong></td>
+                  <td>157</td>
+                  <td>28.03%</td>
+                  <td><span class="pill pill-green">2.5</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estimes</strong></td>
+                  <td><strong>32</strong></td>
+                  <td>270</td>
+                  <td>11.85%</td>
+                  <td><span class="pill pill-blue">4.4</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estime cafe colonia nj</strong></td>
+                  <td><strong>16</strong></td>
+                  <td>57</td>
+                  <td>28.07%</td>
+                  <td><span class="pill pill-green">1.0</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estimes cafe menu</strong></td>
+                  <td><strong>9</strong></td>
+                  <td>132</td>
+                  <td>6.82%</td>
+                  <td><span class="pill pill-green">2.1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estime's cafe photos</strong></td>
+                  <td><strong>3</strong></td>
+                  <td>22</td>
+                  <td>13.64%</td>
+                  <td><span class="pill pill-green">1.6</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estimes cafe colonia nj</strong></td>
+                  <td><strong>3</strong></td>
+                  <td>10</td>
+                  <td>30.00%</td>
+                  <td><span class="pill pill-green">2.4</span></td>
+                </tr>
+                <tr>
+                  <td><strong>estemes</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>6</td>
+                  <td>33.33%</td>
+                  <td><span class="pill pill-blue">3.7</span></td>
+                </tr>
+                <tr>
+                  <td><strong>esteme</strong></td>
+                  <td><strong>1</strong></td>
+                  <td>198</td>
+                  <td>0.51%</td>
+                  <td><span class="pill pill-gold">5.6</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.4;">
+            💡 <em><strong>Branded Search Performance:</strong> Branded clicks jumped +31.5% MoM (248 → 326), with "estimes cafe" rising to <strong>#1.1 position and 32.91% CTR</strong> and "estimes cafe menu" improving from #4.5 to #2.1.</em>
+          </div>
+        </div>
+
+        <!-- Panel B: Non-Branded Searches -->
+        <div class="panel" style="border-top: 3px solid var(--blue); margin-bottom: 0;">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">🎯 Non-Branded Searches (Discovery)</div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Diners searching for breakfast, brunch, lunch &amp; dining nearby</div>
+            </div>
+            <span class="pill pill-blue">80 Clicks (11.9%)</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 14px;">
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Impressions</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--dark);">6,007</div>
+            </div>
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Avg CTR</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--blue);">1.33%</div>
+            </div>
+            <div style="background: var(--light-bg); padding: 8px; border-radius: 6px; border: 1px solid var(--border);">
+              <div style="font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700;">Avg Position</div>
+              <div style="font-size: 15px; font-weight: 800; color: var(--dark);">15.7</div>
+            </div>
+          </div>
+
+          <div class="table-responsive" style="margin-bottom: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Discovery Search Query</th>
+                  <th>Clicks</th>
+                  <th>Impr.</th>
+                  <th>CTR</th>
+                  <th>Pos.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>breakfast near me</strong></td>
+                  <td><strong>12</strong></td>
+                  <td>1,113</td>
+                  <td>1.08%</td>
+                  <td><span class="pill pill-gold">12.7</span></td>
+                </tr>
+                <tr>
+                  <td><strong>brunch near me</strong></td>
+                  <td><strong>5</strong></td>
+                  <td>588</td>
+                  <td>0.85%</td>
+                  <td><span class="pill pill-gold">14.8</span></td>
+                </tr>
+                <tr>
+                  <td><strong>best breakfast near me</strong></td>
+                  <td><strong>5</strong></td>
+                  <td>103</td>
+                  <td>4.85%</td>
+                  <td><span class="pill pill-green">6.6</span></td>
+                </tr>
+                <tr>
+                  <td><strong>food near me</strong></td>
+                  <td><strong>4</strong></td>
+                  <td>308</td>
+                  <td>1.30%</td>
+                  <td><span class="pill pill-gold">40.5</span></td>
+                </tr>
+                <tr>
+                  <td><strong>breakfast colonia nj</strong></td>
+                  <td><strong>4</strong></td>
+                  <td>15</td>
+                  <td>26.67%</td>
+                  <td><span class="pill pill-green">1.7</span></td>
+                </tr>
+                <tr>
+                  <td><strong>breakfast</strong></td>
+                  <td><strong>3</strong></td>
+                  <td>73</td>
+                  <td>4.11%</td>
+                  <td><span class="pill pill-gold">14.1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>restaurants colonia nj</strong></td>
+                  <td><strong>3</strong></td>
+                  <td>30</td>
+                  <td>10.00%</td>
+                  <td><span class="pill pill-green">4.9</span></td>
+                </tr>
+                <tr>
+                  <td><strong>restaurants near me</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>182</td>
+                  <td>1.10%</td>
+                  <td><span class="pill pill-gold">31.8</span></td>
+                </tr>
+                <tr>
+                  <td><strong>brunch places near me</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>157</td>
+                  <td>1.27%</td>
+                  <td><span class="pill pill-gold">13.7</span></td>
+                </tr>
+                <tr>
+                  <td><strong>breakfast places near me</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>98</td>
+                  <td>2.04%</td>
+                  <td><span class="pill pill-gold">14.1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>breakfast woodbridge nj</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>77</td>
+                  <td>2.60%</td>
+                  <td><span class="pill pill-gold">9.2</span></td>
+                </tr>
+                <tr>
+                  <td><strong>best breakfast woodbridge nj</strong></td>
+                  <td><strong>2</strong></td>
+                  <td>13</td>
+                  <td>15.38%</td>
+                  <td><span class="pill pill-green">4.4</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.4;">
+            💡 <em><strong>Discovery Search Traffic:</strong> Non-branded impressions grew to 6,007 (+4.3% MoM). High-intent terms like "breakfast colonia nj" (#1.7, 26.7% CTR), "best breakfast woodbridge nj" (#4.4), and "restaurants colonia nj" (#4.9) are capturing local diners.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL C: GOOGLE PRIVACY-FILTERED & ANONYMIZED QUERIES (EXCLUSIVE GSC BREAKDOWN) -->
+      <div class="panel" style="border-top: 3px solid #8b5cf6; background: #faf5ff; margin-bottom: 20px;">
+        <div class="panel-header" style="border-bottom: 1px solid #f3e8ff;">
+          <div>
+            <div class="panel-title" style="color: #6b21a8;">🔒 Anonymized Queries Withheld by Google for Searcher Privacy</div>
+            <div style="font-size: 11px; color: #7e22ce; margin-top: 2px;">Verified diner clicks where Google suppresses the exact keyword string under its official Privacy Threshold</div>
+          </div>
+          <span class="pill pill-purple">265 Real Clicks (39.5% of Search Traffic)</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; margin-bottom: 14px;">
+          <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid #e9d5ff;">
+            <div style="font-size: 10px; color: #6b21a8; text-transform: uppercase; font-weight: 700;">Protected Impressions</div>
+            <div style="font-size: 18px; font-weight: 800; color: #581c87;">7,375</div>
+          </div>
+          <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid #e9d5ff;">
+            <div style="font-size: 10px; color: #6b21a8; text-transform: uppercase; font-weight: 700;">Verified Clicks Delivered</div>
+            <div style="font-size: 18px; font-weight: 800; color: #7e22ce;">265</div>
+          </div>
+          <div style="background: #ffffff; padding: 10px; border-radius: 6px; border: 1px solid #e9d5ff;">
+            <div style="font-size: 10px; color: #6b21a8; text-transform: uppercase; font-weight: 700;">Effective CTR</div>
+            <div style="font-size: 18px; font-weight: 800; color: #16a34a;">3.59%</div>
+          </div>
+        </div>
+
+        <div style="font-size: 11.5px; color: #4c1d95; line-height: 1.55; background: #ffffff; padding: 12px 14px; border-radius: 6px; border: 1px solid #e9d5ff;">
+          <strong>Why does Google withhold these queries?</strong> Under Google Search Console's official Privacy Threshold, Google does not display the exact search terms when a query is made by very few people or contains personal, sensitive, or precise GPS location details (e.g. <em>"breakfast near 238 inman ave open now"</em>, <em>"estimes cafe colonia phone call"</em>, or <em>"haitian catering near me today"</em>). Google protects user privacy by withholding the text in the query table, but credits <strong>100% of these 265 clicks and 7,375 impressions to your site total</strong>, confirming genuine local diners arriving at your menu and ordering pages.
+        </div>
+      </div>
+
+      <!-- SECTION 3: MOBILE WEBSITE PERFORMANCE -->
+      <div class="section-title">3. 📱 Mobile Website Conversions & Diner Engagement (November 2026)</div>
+
+      <!-- Notice Box on Diner Conversion -->
+      <div class="notice-box">
+        <div class="notice-title">
+          <strong>Strong Organic Growth &amp; Conversion Surge (Month 2 Post-Launch):</strong>
+        </div>
+        <div class="notice-desc">
+          In November, Google Analytics 4 recorded <strong>3,243 visitor sessions (4,898 page views)</strong> and <strong>124 direct customer conversion actions</strong> — more than doubling October's website calls and order clicks. <strong>Organic Search grew +18.3% to 1,113 sessions</strong> (generating 53 calls, 27 potential delivery orders, 2 private event forms &amp; 1 email inquiry). Note: Direct desktop traffic (2,010 sessions) included automated crawler/bot spikes detected in mid-November, prompting our Nov 17 anti-bot filtering deployment.
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <!-- GA4 Acquisition Channels -->
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-header">
+            <span class="panel-title">Where Diners Came From (Traffic Sources)</span>
+            <span class="pill pill-green">3,243 Total Sessions</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.45;">
+            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong style="color: var(--dark);">1. Local Search Diners (Google, Bing &amp; Yahoo):</strong>
+                <span style="font-weight: 700; color: var(--primary-dark);">1,113 sessions (+18.3% MoM)</span>
+              </div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                725 nearby searchers (1,068 Google Organic, 18 Bing, 13 Yahoo, 6 ChatGPT Search), generating <strong>53 phone calls, 27 potential delivery orders &amp; 3 event/email leads</strong>.
+              </div>
+            </div>
+            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong style="color: var(--dark);">2. Direct &amp; Returning Customers:</strong>
+                <span style="font-weight: 700; color: var(--slate);">2,010 sessions (1,853 users)</span>
+              </div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                Direct visits, saved links &amp; regulars driving <strong>20 calls, 5 potential delivery orders &amp; 4 contact forms</strong> (includes pre-Nov 17 desktop bot spikes now mitigated).
+              </div>
+            </div>
+            <div style="border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong style="color: var(--dark);">3. Social Media &amp; Local Referrals:</strong>
+                <span style="font-weight: 700; color: var(--slate);">100 sessions (3.1%)</span>
+              </div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                54 referral visits (St. John Vianney School, Duke Steakhouse, Patch) and 46 social visits (Instagram, Yelp, Facebook), driving <strong>6 calls &amp; 2 potential DoorDash orders</strong>.
+              </div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <strong style="color: var(--dark);">4. AI Assistant Recommendations:</strong>
+                <span style="font-weight: 700; color: var(--blue);">35 sessions (31 users)</span>
+              </div>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">
+                Diners referred directly from ChatGPT AI recommendations searching for top local breakfast &amp; brunch spots, driving <strong>2 calls, 1 potential Uber Eats order &amp; 1 email inquiry</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy & Conversion Funnels -->
+        <div class="panel" style="margin-bottom: 0; background: var(--light-bg); border-left: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="panel-header" style="border-bottom: 1px solid var(--border);">
+              <span class="panel-title" style="color: var(--primary-dark);">Customer Interest by Website Section</span>
+            </div>
+            <div style="font-size: 12px; color: var(--slate); line-height: 1.55; margin-bottom: 12px;">
+              Customers engaged heavily across menu, catering, and online ordering pages (<strong>4,898 total page views</strong>):
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11.5px;">
+              <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border);">
+                <span><strong>Homepage (/)</strong> — Restaurant Intro &amp; Quick Actions</span>
+                <span style="font-weight: 700; color: var(--dark);">2,619 sess. (3,063 views)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border);">
+                <span><strong>Digital Menu (/menu/)</strong> — Dishes, Prices &amp; BYOB Info</span>
+                <span style="font-weight: 700; color: var(--success);">921 sess. (1,069 views • +268.6%)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border);">
+                <span><strong>Catering Packages (/catering/)</strong> — Party Trays &amp; Platters</span>
+                <span style="font-weight: 700; color: var(--dark);">206 sess. (234 views • +151.6%)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border);">
+                <span><strong>School Program &amp; Order Online (/school/ &amp; /order-online/)</strong></span>
+                <span style="font-weight: 700; color: var(--dark);">244 sess. (282 views)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border);">
+                <span><strong>Private Events (/private-events/)</strong> — Dinner Bookings</span>
+                <span style="font-weight: 700; color: var(--dark);">85 sess. (116 views • +52.6%)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                <span><strong>About &amp; Location (/about/ &amp; /contact/)</strong></span>
+                <span style="font-weight: 700; color: var(--dark);">104 sess. (119 views)</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 14px; padding: 10px 14px; background: #ffffff; border-radius: 6px; border: 1px solid var(--border); font-size: 11.5px; color: var(--primary-dark); font-weight: 600;">
+            ✓ Direct Action Rate: 3.82% across 124 verified calls, potential delivery orders, forms &amp; email inquiries (11.1% on Organic Search).
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Conversion Actions Breakdown -->
+      <div class="panel" style="margin-bottom: 24px;">
+        <div class="panel-header">
+          <span class="panel-title">Direct Customer Actions on Website</span>
+          <span class="pill pill-gold">124 Direct Customer Actions</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; font-size: 11.5px;">
+          <div style="padding: 12px; background: var(--light-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+              <span style="font-weight: 700; color: var(--dark); font-size: 12px;">Direct Phone Calls:</span>
+              <span style="font-weight: 800; color: var(--success); font-size: 13px;">81 calls (+50%)</span>
+            </div>
+            <div style="font-size: 11px; color: var(--muted); line-height: 1.4;">
+              <strong>36 calls originated from /menu/</strong>, 25 from homepage, 9 from /catering/, 5 from /order-online/, 3 from /school/, 2 from /private-events/ &amp; 1 from /about/.
+            </div>
+          </div>
+
+          <div style="padding: 12px; background: var(--light-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+              <span style="font-weight: 700; color: var(--dark); font-size: 12px;">Potential Online Orders (Clicks):</span>
+              <span style="font-weight: 800; color: var(--blue); font-size: 13px;">35 potential (+45.8%)</span>
+            </div>
+            <div style="font-size: 11px; color: var(--muted); line-height: 1.4;">
+              Outbound clicks to third-party delivery platforms (potential orders): <strong>DoorDash (17)</strong>, <strong>Uber Eats (13)</strong>, and <strong>Grubhub (5)</strong>.
+            </div>
+          </div>
+
+          <div style="padding: 12px; background: var(--light-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+              <span style="font-weight: 700; color: var(--dark); font-size: 12px;">Private Dining &amp; Contact Forms:</span>
+              <span style="font-weight: 800; color: var(--gold-dark); font-size: 13px;">6 submissions</span>
+            </div>
+            <div style="font-size: 11px; color: var(--muted); line-height: 1.4;">
+              2 confirmed private dining inquiries on /private-events/ and 4 direct event/contact messages on /contact/.
+            </div>
+          </div>
+
+          <div style="padding: 12px; background: var(--light-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+              <span style="font-weight: 700; color: var(--dark); font-size: 12px;">Email Leads &amp; Catering Funnel:</span>
+              <span style="font-weight: 800; color: var(--primary-dark); font-size: 13px;">2 emails / 9 starts</span>
+            </div>
+            <div style="font-size: 11px; color: var(--muted); line-height: 1.4;">
+              2 direct email inquiries (1 on /contact/, 1 on /menu/) plus <strong>9 catering quote form starts</strong> (17 total form starts sitewide).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BREAKDOWN: WHERE POTENTIAL TAKEOUT ORDERS & EVENT INQUIRIES CAME FROM (CHANNEL ATTRIBUTION) -->
+      <div class="panel" style="margin-bottom: 24px;">
+        <div class="panel-header">
+          <div>
+            <span class="panel-title">🛍️ Where Potential Takeout Orders &amp; Event Inquiries Came From</span>
+            <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Verified GA4 UTM &amp; multi-channel attribution across outbound delivery platform clicks (potential orders), private events &amp; contact inquiries</div>
+          </div>
+          <span class="pill pill-gold">43 Potential Orders &amp; Inquiries</span>
+        </div>
+
+        <div class="table-responsive" style="margin-bottom: 12px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Acquisition Channel</th>
+                <th style="width: 14%;">Visitor Sessions</th>
+                <th style="width: 15%;">Potential Takeout Orders</th>
+                <th style="width: 15%;">Private &amp; Contact Forms</th>
+                <th style="width: 15%;">Email Inquiries</th>
+                <th style="width: 17%;">Total Potential Orders &amp; Leads</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Google Business Profile (Maps)</strong><br>
+                  <span style="font-size: 10.5px; color: var(--muted);">GBP UTM clicks (524 native GBP clicks)</span>
+                </td>
+                <td><strong>674</strong> <span style="font-size: 10.5px; color: var(--muted);">(20.8%)</span></td>
+                <td><strong style="color: var(--blue);">16 potential</strong> <span style="font-size: 10px; color: var(--muted);">(45 calls)</span></td>
+                <td><strong style="color: var(--gold-dark);">2 private events</strong></td>
+                <td><strong style="color: var(--primary-dark);">1 inquiry</strong></td>
+                <td><strong style="color: var(--dark); font-size: 13px;">19 leads</strong> <span class="pill pill-green" style="margin-left: 3px;">44.2%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Google &amp; Bing Organic Search</strong><br>
+                  <span style="font-size: 10.5px; color: var(--muted);">Non-paid web search rankings</span>
+                </td>
+                <td><strong>433</strong> <span style="font-size: 10.5px; color: var(--muted);">(13.4%)</span></td>
+                <td><strong style="color: var(--blue);">11 potential</strong> <span style="font-size: 10px; color: var(--muted);">(8 calls)</span></td>
+                <td><strong>0 forms</strong></td>
+                <td><strong>0 inquiries</strong></td>
+                <td><strong style="color: var(--dark); font-size: 13px;">11 leads</strong> <span class="pill pill-gold" style="margin-left: 3px;">25.6%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Direct &amp; Returning Diners</strong><br>
+                  <span style="font-size: 10.5px; color: var(--muted);">Bookmarks, regulars &amp; word of mouth</span>
+                </td>
+                <td><strong>2,010</strong> <span style="font-size: 10.5px; color: var(--muted);">(62.0%)</span></td>
+                <td><strong style="color: var(--blue);">5 potential</strong> <span style="font-size: 10px; color: var(--muted);">(20 calls)</span></td>
+                <td><strong>4 contact forms</strong></td>
+                <td><strong>0 inquiries</strong></td>
+                <td><strong style="color: var(--dark); font-size: 13px;">9 leads</strong> <span class="pill pill-blue" style="margin-left: 3px;">20.9%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Social Media &amp; Local Referrals</strong><br>
+                  <span style="font-size: 10.5px; color: var(--muted);">Instagram, Yelp, School &amp; directories</span>
+                </td>
+                <td><strong>100</strong> <span style="font-size: 10.5px; color: var(--muted);">(3.1%)</span></td>
+                <td><strong style="color: var(--blue);">2 potential</strong> <span style="font-size: 10px; color: var(--muted);">(6 calls)</span></td>
+                <td><strong>0 forms</strong></td>
+                <td><strong>0 inquiries</strong></td>
+                <td><strong style="color: var(--dark); font-size: 13px;">2 leads</strong> <span class="pill pill-purple" style="margin-left: 3px;">4.7%</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>AI Search &amp; Chat Assistants</strong><br>
+                  <span style="font-size: 10.5px; color: var(--muted);">ChatGPT AI recommendations</span>
+                </td>
+                <td><strong>35</strong> <span style="font-size: 10.5px; color: var(--muted);">(1.1%)</span></td>
+                <td><strong style="color: var(--blue);">1 potential</strong> <span style="font-size: 10px; color: var(--muted);">(2 calls)</span></td>
+                <td><strong>0 forms</strong></td>
+                <td><strong style="color: var(--primary-dark);">1 inquiry</strong></td>
+                <td><strong style="color: var(--dark); font-size: 13px;">2 leads</strong> <span class="pill pill-green" style="margin-left: 3px;">4.7%</span></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr style="background: var(--light-bg); font-weight: 800; border-top: 2px solid var(--border);">
+                <td>Total Potential Orders &amp; Inquiries</td>
+                <td>3,243 Web Sessions</td>
+                <td style="color: var(--blue);">35 Potential Orders</td>
+                <td style="color: var(--gold-dark);">6 Form Leads</td>
+                <td style="color: var(--primary-dark);">2 Email Inquiries</td>
+                <td style="font-size: 13.5px; color: var(--dark);">43 Total (100%)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 4: LOCAL CUSTOMER DEMAND & GOOGLE MAPS TRAFFIC -->
+      <div class="section-title">4. 📍 Google Business Profile &amp; Online Reputation (November 2026)</div>
+
+      <!-- PROMINENT REVIEWS SCORECARD (DUKE-STYLE LUXURY CARD) -->
+      <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #ffffff; border-radius: 12px; padding: 22px 26px; margin-bottom: 24px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #fbbf24; font-weight: 700; margin-bottom: 4px;">
+              ⭐ Online Reputation &amp; Social Proof
+            </div>
+            <div style="font-size: 26px; font-weight: 800; color: #ffffff; display: flex; align-items: baseline; gap: 10px;">
+              +5 Reviews Added in November
+              <span style="font-size: 13px; font-weight: 600; color: #cbd5e1;">(vs. 2 in October • 611 Cumulative)</span>
+            </div>
+            <div style="font-size: 12px; color: #cbd5e1; margin-top: 4px;">
+              Maintaining a 4.8 ★ rating with 88% positive diner sentiment across 611 verified diner reviews (619 cumulative as of mid-Dec).
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="text-align: center; background: rgba(255, 255, 255, 0.06); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <div style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">November Reviews</div>
+              <div style="font-size: 22px; font-weight: 800; color: #ffffff;">+5 <span style="font-size: 11px; font-weight: 500; color: #cbd5e1;">(vs 2 Oct)</span></div>
+            </div>
+            <div style="text-align: center; background: rgba(255, 255, 255, 0.06); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <div style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Total Reviews</div>
+              <div style="font-size: 22px; font-weight: 800; color: #ffffff;">611</div>
+            </div>
+            <div style="text-align: center; background: rgba(255, 255, 255, 0.06); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <div style="font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Average Rating</div>
+              <div style="font-size: 22px; font-weight: 800; color: #fbbf24;">4.8 ★</div>
+            </div>
+            <div style="text-align: center; background: rgba(34, 197, 94, 0.15); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(34, 197, 94, 0.3);">
+              <div style="font-size: 10px; text-transform: uppercase; color: #86efac; font-weight: 700;">Sentiment</div>
+              <div style="font-size: 22px; font-weight: 800; color: #86efac;">88% Pos.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standout Review Quotes Grid (Directly Embedded in Dark Scorecard) -->
+        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+          <div style="background: rgba(255, 255, 255, 0.04); padding: 12px 14px; border-radius: 8px; border-left: 3px solid #fbbf24;">
+            <div style="font-size: 11px; font-weight: 700; color: #fbbf24; margin-bottom: 3px;">🍤 Food Quality &amp; Signature Dishes</div>
+            <p style="font-size: 11px; color: #e2e8f0; font-style: italic; margin: 0; line-height: 1.45;">
+              "The shrimp and grits were absolutely scrumptious and by far the best that I’ve had."
+            </p>
+          </div>
+          <div style="background: rgba(255, 255, 255, 0.04); padding: 12px 14px; border-radius: 8px; border-left: 3px solid #4ade80;">
+            <div style="font-size: 11px; font-weight: 700; color: #4ade80; margin-bottom: 3px;">👏 Service &amp; Hospitality</div>
+            <p style="font-size: 11px; color: #e2e8f0; font-style: italic; margin: 0; line-height: 1.45;">
+              "The servers were delightful and attentive... genuinely kind and welcoming every single time."
+            </p>
+          </div>
+          <div style="background: rgba(255, 255, 255, 0.04); padding: 12px 14px; border-radius: 8px; border-left: 3px solid #38bdf8;">
+            <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 3px;">🇭🇹 Atmosphere &amp; Heritage</div>
+            <p style="font-size: 11px; color: #e2e8f0; font-style: italic; margin: 0; line-height: 1.45;">
+              "I love that it highlights Haitian culture... really good food, good energy, and a chill environment."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Google Profile Native Charts: 3 Verified November Screenshots -->
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <!-- Chart 1: Driving Directions -->
+        <div class="chart-proof-card">
+          <div class="chart-proof-header">
+            <span>Driving Directions Requests</span>
+            <span class="pill pill-blue">441 Routes in Nov</span>
+          </div>
+          <div class="chart-proof-img" onclick="openModal('./report-assets/gbp-directions-november.png')">
+            <img src="./report-assets/gbp-directions-november.png" alt="Google Business Profile Driving Directions November 2026">
+          </div>
+          <div class="chart-proof-meta">
+            <strong>441 GPS navigation routes</strong> initiated in November (+6.8% vs. 413 in Oct; part of 2,137 total Jul–Dec routes). Physical diners driving straight to 238 Inman Ave.
+          </div>
+        </div>
+
+        <!-- Chart 2: Customer Calls -->
+        <div class="chart-proof-card">
+          <div class="chart-proof-header">
+            <span>Inbound Customer Calls</span>
+            <span class="pill pill-green">127 Calls in Nov</span>
+          </div>
+          <div class="chart-proof-img" onclick="openModal('./report-assets/gbp-calls-november.png')">
+            <img src="./report-assets/gbp-calls-november.png" alt="Google Business Profile Customer Calls November 2026">
+          </div>
+          <div class="chart-proof-meta">
+            <strong>127 phone calls from Google Maps</strong> during November (+25.7% vs. 101 in Oct; part of 684 Jul–Dec calls). High customer intent for brunch seating, takeout &amp; catering.
+          </div>
+        </div>
+
+        <!-- Chart 3: Website Clicks -->
+        <div class="chart-proof-card">
+          <div class="chart-proof-header">
+            <span>Website Visits from Maps</span>
+            <span class="pill pill-gold">524 Clicks in Nov</span>
+          </div>
+          <div class="chart-proof-img" onclick="openModal('./report-assets/gbp-website-clicks-november.png')">
+            <img src="./report-assets/gbp-website-clicks-november.png" alt="Google Business Profile Website Clicks November 2026">
+          </div>
+          <div class="chart-proof-meta">
+            <strong>524 diners clicked to the website</strong> from Google Maps in November (+16.2% MoM vs. 451 in Oct; part of 2,486 Jul–Dec clicks), plus <strong>227 in-profile menu views</strong> and <strong>14,845 profile views</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: GEO-GRID LOCAL 3-PACK RANKINGS -->
+      <div class="section-title">5. 🗺️ Local 3-Pack Geo-Grid Rankings (Local Map Footprint)</div>
+      <p style="font-size: 12.5px; color: var(--slate); margin-bottom: 18px; line-height: 1.45;">
+        GPS rank scans measuring Estime's Café’s visibility across Middlesex and Union counties. The green pins (ranks 1, 2, and 3) indicate where Estime's Café appears in Google's Local 3-Pack and Google Maps top-3 results on mobile searches.
+      </p>
+
+      <!-- Geo-Grid 1: Brunch Near Me Local 3-Pack Compare -->
+      <div class="geogrid-card" style="margin-bottom: 24px;">
+        <div class="geogrid-header">
+          <div class="geogrid-title">
+            "brunch near me": Local 3-Pack Expansion (5-Mile Radius, 7×7 Grid)
+          </div>
+          <span class="pill pill-green">From 1 Pin to 5 Top Pins (17 Aug vs 17 Dec)</span>
+        </div>
+        <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-brunch-near-me-3pack-november.png')">
+          <img src="./report-assets/geogrid-brunch-near-me-3pack-november.png" alt="Geo-grid comparison for brunch near me Local 3-Pack">
+        </div>
+        <div class="geogrid-caption">
+          <strong>Key Result:</strong> In mid-August, Estime's Café held a Local 3-Pack spot at just <strong>1 pin (#2)</strong>. By December, visibility expanded to <strong>5 Local 3-Pack pins</strong> (#2 and #3 across Colonia, Rahway, and Woodbridge corridors) with <strong>13 total top-3 Google Maps positions</strong> and a <strong>12.94 average grid rank</strong>.
+        </div>
+      </div>
+
+      <!-- 2-Card Grid: Breakfast & Lunch -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <!-- Card 2: Breakfast Near Me -->
+        <div class="geogrid-card">
+          <div class="geogrid-header">
+            <div class="geogrid-title">
+              "breakfast near me" (5-Mile Grid • 17 Aug vs 17 Dec)
+            </div>
+            <span class="pill pill-green">7 Top-3 Pins • Holding #1 Core</span>
+          </div>
+          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-breakfast-near-me-november.png')">
+            <img src="./report-assets/geogrid-breakfast-near-me-november.png" alt="Geo-grid breakfast near me Google Maps">
+          </div>
+          <div class="geogrid-caption">
+            <strong>Morning Demand:</strong> Expanded from 6 to <strong>7 top-3 pins</strong> (holding twin <strong>#1 positions</strong> at the core plus #2 and #3 across Colonia, Rahway, Iselin, and Woodbridge). Average grid rank improved to <strong>16.15</strong> (vs. 16.20 previously).
+          </div>
+        </div>
+
+        <!-- Card 3: Lunch Near Me -->
+        <div class="geogrid-card">
+          <div class="geogrid-header">
+            <div class="geogrid-title">
+              "lunch near me" (5-Mile Grid • 17 Aug vs 17 Dec)
+            </div>
+            <span class="pill pill-green">2 Top-3 Positions (#1 &amp; #3)</span>
+          </div>
+          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-lunch-near-me-3pack-november.png')">
+            <img src="./report-assets/geogrid-lunch-near-me-3pack-november.png" alt="Geo-grid lunch near me Local 3-Pack">
+          </div>
+          <div class="geogrid-caption">
+            <strong>Midday Dining:</strong> Expanded from 1 central pin in August to <strong>2 Local 3-Pack positions</strong>, reclaiming <strong>Rank #1</strong> at the Colonia core alongside a new <strong>Rank #3</strong> pin extending west toward Clark and Edison.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Card Grid: Catering Brunch & Restaurants Broad Search -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <!-- Card 4: Catering Brunch (10.4-Mile Grid) -->
+        <div class="geogrid-card">
+          <div class="geogrid-header">
+            <div class="geogrid-title">
+              "catering brunch near me" (10.4-Mile Grid • 13 Sep vs 17 Dec)
+            </div>
+            <span class="pill pill-gold">From 2 Pins to 4 Top-3 Pins (#1 Core)</span>
+          </div>
+          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-catering-brunch-3pack-november.jpeg')">
+            <img src="./report-assets/geogrid-catering-brunch-3pack-november.jpeg" alt="Geo-grid catering brunch near me Local 3-Pack">
+          </div>
+          <div class="geogrid-caption">
+            <strong>Catering Reach:</strong> Doubled Local 3-Pack coverage from 2 pins in September to <strong>4 top-3 pins (#1, #2, #2, #3)</strong> across Colonia, Woodbridge, Rahway, and Linden over a 10.4-mile radius.
+          </div>
+        </div>
+
+        <!-- Card 5: Restaurants Broad Search (9x9 Grid) -->
+        <div class="geogrid-card">
+          <div class="geogrid-header">
+            <div class="geogrid-title">
+              "restaurants" (9×9, 5-Mile Grid • 18 Oct vs 17 Dec)
+            </div>
+            <span class="pill pill-green">From 4 Pins to 7 Top-3 Pins</span>
+          </div>
+          <div class="geogrid-img-wrapper" onclick="openModal('./report-assets/geogrid-restaurants-maps-november.jpeg')">
+            <img src="./report-assets/geogrid-restaurants-maps-november.jpeg" alt="Geo-grid restaurants Google Maps 9x9">
+          </div>
+          <div class="geogrid-caption">
+            <strong>Broad Dining Authority:</strong> Following our "Restaurant" GBP category &amp; 39-service expansion, top-3 visibility for the ultra-competitive query <em>"restaurants"</em> jumped from 4 pins in October to <strong>7 top-3 pins</strong> (three #1s, two #2s, two #3s).
+          </div>
+        </div>
+      </div>
+
+      <!-- STRATEGY TAKEAWAY: MONETIZING #1 LOCAL MAP RANKINGS -->
+      <div style="background: linear-gradient(135deg, #fef9e7 0%, #ffffff 100%); border: 1px solid #fde68a; border-left: 5px solid var(--primary); border-radius: 10px; padding: 20px 24px; margin-top: 10px; margin-bottom: 24px;">
+        <div style="font-size: 14px; font-weight: 800; color: #92400e; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+          <span>📈 Strategy Takeaway: Turning Broad Map Wins into Holiday Catering &amp; Google Ads ROI</span>
+        </div>
+        <p style="font-size: 12.5px; color: var(--slate); line-height: 1.55; margin: 0;">
+          Jumping from 4 to <strong>7 top-3 positions for "restaurants"</strong> and doubling <strong>"catering brunch near me"</strong> to 4 top-3 pins proves that adding the Restaurant category and 39 keyword-mapped GBP services is expanding reach across Woodbridge, Rahway, and Colonia. Next, publishing the prepared Woodbridge local SEO updates and launching segmented Google Ads campaigns (for catering, private events, and weekend dining) will convert the 9+ monthly catering quote starts into confirmed bookings.
+        </p>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- SECTION 6: STRATEGIC OPERATIONS & GROWTH DEPLOYMENTS -->
+    <div class="tasks-page-section">
+      <div class="tasks-header">
+        <div class="tasks-title-group">
+          <h2>
+            <span style="color: #fbbf24;">⚡</span> 6. Operational Tasks &amp; Marketing Deployments (Bonsai)
+          </h2>
+          <p>Completed deliverables, GBP service expansion, tracking audits, and local SEO engineering tracked via <strong>Bonsai</strong> (17/11 – 17/12)</p>
+        </div>
+        <span class="tasks-badge">23 Actions Deployed</span>
+      </div>
+
+      <!-- FEATURED SECTION: TOP 4 STRATEGIC MILESTONES -->
+      <div class="featured-tasks-section">
+        <div class="featured-tasks-header">
+          <div class="featured-tasks-title">
+            🌟 Four Key Deliverables Completed Since November 17, 2026
+          </div>
+          <div class="featured-tasks-subtitle">
+            Core optimizations completed across Google Business Profile, conversion tracking accuracy, and regional Woodbridge SEO
+          </div>
+        </div>
+
+        <div class="featured-tasks-grid">
+          <!-- Milestone 1: 39 GBP Services -->
+          <div class="featured-task-card">
+            <div>
+              <div class="featured-card-top">
+                <span class="featured-pillar-badge">Google Business Profile</span>
+                <span class="featured-effort-badge">39 SEO Services Live</span>
+              </div>
+              <div class="featured-card-title">Deployed 39 Keyword-Mapped Services &amp; Signature Dishes in GBP</div>
+              <div class="featured-card-desc">
+                Researched real Google Search Console, GBP Performance, and DataForSEO queries to author and submit 39 localized services across 6 categories—including 9 custom catering services—plus SEO-optimized signature dishes and a refreshed GBP description.
+              </div>
+            </div>
+            <div class="featured-card-impact">
+              <strong>Impact:</strong> Directly broadened Google Maps relevance, helping push "restaurants" to 7 top-3 pins and "catering brunch near me" to 4 Local 3-Pack pins across neighboring towns.
+            </div>
+          </div>
+
+          <!-- Milestone 2: Anti-Bot & Call Double-Count Fix -->
+          <div class="featured-task-card">
+            <div>
+              <div class="featured-card-top">
+                <span class="featured-pillar-badge">Analytics &amp; Data Integrity</span>
+                <span class="featured-effort-badge">Clean Attribution</span>
+              </div>
+              <div class="featured-card-title">Anti-Bot Traffic Protection &amp; Call Click Tracking Fix</div>
+              <div class="featured-card-desc">
+                Implemented anti-bot safeguards to filter automated desktop traffic inflation and unified `click_call` event tracking across the general, catering, and private-events sticky bars so every phone call fires once with exact page attribution.
+              </div>
+            </div>
+            <div class="featured-card-impact">
+              <strong>Impact:</strong> Ensures reliable analytics baselines and accurate conversion counts ahead of paid search scaling.
+            </div>
+          </div>
+
+          <!-- Milestone 3: Google Ads & Conversion Funnel Audit -->
+          <div class="featured-task-card">
+            <div>
+              <div class="featured-card-top">
+                <span class="featured-pillar-badge">Paid Search &amp; Conversion UX</span>
+                <span class="featured-effort-badge">Ads Blueprint Ready</span>
+              </div>
+              <div class="featured-card-title">Google Ads Measurement Audit &amp; Conversion Implementation Plan</div>
+              <div class="featured-card-desc">
+                Audited GA4 property 556917509, conversion journeys across catering/ordering/homepage, and Google Ads linking requirements, producing a complete implementation blueprint with separate campaigns for catering, private events, and dining visits.
+              </div>
+            </div>
+            <div class="featured-card-impact">
+              <strong>Impact:</strong> Establishes clear campaign architecture and conversion measurement before investing ad budget.
+            </div>
+          </div>
+
+          <!-- Milestone 4: Woodbridge Local SEO & Schema Build -->
+          <div class="featured-task-card">
+            <div>
+              <div class="featured-card-top">
+                <span class="featured-pillar-badge">Local Web SEO Engineering</span>
+                <span class="featured-effort-badge">Build Validated</span>
+              </div>
+              <div class="featured-card-title">Woodbridge Local SEO Expansion, Catering Links &amp; JSON-LD Fixes</div>
+              <div class="featured-card-desc">
+                Prepared and validated local SEO enhancements across Home, Menu, and Catering (clarifying Colonia &amp; Woodbridge Township coverage, prioritizing breakfast catering platters, adding `BreadcrumbList` schema, and passing `npm run build` &amp; TypeScript checks).
+              </div>
+            </div>
+            <div class="featured-card-impact">
+              <strong>Impact:</strong> Saved a Nov 17–Dec 14 Search Console baseline to measure ranking lift once the validated local build is published live.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILED LEDGER HEADER -->
+      <div style="margin: 24px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h3 style="font-size: 15px; font-weight: 700; color: #ffffff; letter-spacing: -0.2px;">
+          Completed Work Log: 23 Deliverables (Nov 17 – Dec 17, 2026)
+        </h3>
+        <span style="font-size: 11px; color: #94a3b8;">All 23 Items Completed and Tracked via Bonsai &amp; GBP</span>
+      </div>
+
+      <!-- Detailed Tasks Grid: 2 Columns -->
+      <div class="tasks-grid">
+        <!-- Column 1: Website Conversion, Tracking & Local SEO Engineering -->
+        <div>
+          <div class="task-col-header">1. 🌐 Website Conversion, Tracking &amp; Local SEO</div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Anti-Bot Traffic Protection System Implemented</span>
+            </div>
+            <div class="task-item-desc">
+              Deployed anti-bot protections to prevent automated traffic spikes from distorting Direct website session metrics.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Phone Click (`click_call`) Double-Count Fix</span>
+            </div>
+            <div class="task-item-desc">
+              Unified `click_call` event firing across general, catering, and private-events sticky bars while preserving page location tracking (validated in mobile Edge).
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Structured Data (JSON-LD) &amp; Navigation Cleanup</span>
+            </div>
+            <div class="task-item-desc">
+              Added `BreadcrumbList` schema to `/about`, aligned FAQ schema strictly to visible page content, and removed improper schema properties in the local build.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Production Crawlability Check (`robots.txt`, Sitemap &amp; `llms.txt`)</span>
+            </div>
+            <div class="task-item-desc">
+              Verified HTTP 200 status across `robots.txt`, `sitemap.xml` (8 URLs submitted with zero errors in GSC), and `llms.txt` in live production.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Editorial Backlinks &amp; Legacy Menu 301 Redirect Check</span>
+            </div>
+            <div class="task-item-desc">
+              Verified editorial mentions on Patch and Jersey Bites, links from Patch and MenuCollectors, and confirmed `/menus-1` returns a clean 301 redirect to `/menu/`.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Homepage Local SEO Copy &amp; Woodbridge Positioning</span>
+            </div>
+            <div class="task-item-desc">
+              Updated homepage and location copy in the local build to clarify Colonia &amp; Woodbridge Township service areas, highlight signature dishes, and refine meta descriptions.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Menu Intro &amp; Internal Linking to Catering Platters</span>
+            </div>
+            <div class="task-item-desc">
+              Enhanced `/menu` introductory copy and added direct internal links guiding brunch diners toward catering trays and packages.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Catering Page Navigation &amp; Breakfast Platter Priority</span>
+            </div>
+            <div class="task-item-desc">
+              Updated `/catering` SEO title and description, added anchor links to platter sections, and prioritized high-demand breakfast catering trays.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Search Console Baseline Snapshot Saved</span>
+            </div>
+            <div class="task-item-desc">
+              Exported query and page performance baseline (Nov 17 – Dec 14, 2026) to measure exact ranking and CTR impact post-deployment.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Static Build &amp; Internal Anchor Validation</span>
+            </div>
+            <div class="task-item-desc">
+              Passed `npm run build` and `npx tsc --noEmit`, verifying all 4 catering section anchors and HTML output structure ahead of production release.
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Google Business Profile, Strategy & Google Ads Readiness -->
+        <div>
+          <div class="task-col-header">2. 📍 Google Business Profile, Strategy &amp; Ads Readiness</div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>39 Keyword-Optimized Services Deployed in GBP</span>
+            </div>
+            <div class="task-item-desc">
+              Built and submitted 39 localized services across 6 Google Profile categories (including 9 custom catering services) mapped to real GSC, GBP &amp; DataForSEO terms.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Keyword-Driven GBP Performance Service Expansion</span>
+            </div>
+            <div class="task-item-desc">
+              Converted high-impression local search queries from GBP Performance into dedicated service entries targeting Colonia and surrounding towns.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Google Business Profile Description Optimization</span>
+            </div>
+            <div class="task-item-desc">
+              Rewrote and updated the official GBP business description to reinforce breakfast, brunch, catering, BYOB, and Halal-friendly highlights.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>SEO-Optimized Signature Dishes Added to GBP</span>
+            </div>
+            <div class="task-item-desc">
+              Created and published search-optimized menu items and dish services directly inside Google Business Profile to capture dish-level local searches.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Christmas &amp; New Year Holiday Hours Updated in GBP</span>
+            </div>
+            <div class="task-item-desc">
+              Configured holiday and New Year operating hours in Google Business Profile to ensure diners see accurate seasonal schedules.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Daily Responses to All Google Reviews</span>
+            </div>
+            <div class="task-item-desc">
+              Monitored and replied daily to 100% of incoming customer reviews on Google Business Profile with personalized, brand-aligned hospitality responses.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Weekly Google Business Profile Posts</span>
+            </div>
+            <div class="task-item-desc">
+              Published weekly promotional and seasonal Google Posts highlighting breakfast, brunch, catering packages, and signature dishes to keep the profile active.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Weekly High-Resolution GBP Food &amp; Café Photos</span>
+            </div>
+            <div class="task-item-desc">
+              Uploaded fresh dish, drink, and atmosphere photography to Google Business Profile every week to boost diner engagement and profile views.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Review Velocity Strategy &amp; Management Brief</span>
+            </div>
+            <div class="task-item-desc">
+              Reviewed reputation strategy (driving +5 new November reviews) and prepared a 7-topic business confirmation brief for restaurant management.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Restaurant SEO Playbook &amp; Master Checklist Audit</span>
+            </div>
+            <div class="task-item-desc">
+              Evaluated restaurant SEO strategy against live code, citations, backlinks, and analytics, updating the master Estime's Café SEO checklist in Google Drive.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Local Opportunity Analysis &amp; Woodbridge SEO Plan</span>
+            </div>
+            <div class="task-item-desc">
+              Cross-analyzed GSC, GBP, and GA4 data to build a targeted SEO plan for breakfast, brunch, and catering demand in Woodbridge and neighboring towns.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>GA4 Measurement &amp; Conversion Funnel UX Audit</span>
+            </div>
+            <div class="task-item-desc">
+              Audited GA4 events, call/form attribution, and conversion journeys on Home, Ordering, and Catering, documenting UX and Grubhub link improvements.
+            </div>
+          </div>
+
+          <div class="task-item">
+            <div class="task-item-title">
+              <span class="task-check">✓</span>
+              <span>Google Ads &amp; Tracking Implementation Plan</span>
+            </div>
+            <div class="task-item-desc">
+              Updated the Ads readiness checklist and authored `PLAN-IMPLEMENTACION-TRACKING-ADS-ESTIMES.md` for segmented catering, private event, and dining campaigns.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tasks-footer-bar">
+        <div>
+          <strong>Estime’s Café</strong> • Operations &amp; Marketing Work Log
+        </div>
+        <div>
+          <span>23 Deliverables Completed • Tracked via Bonsai &amp; GBP Operations (Nov 17 – Dec 17, 2026)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERAL FOOTER -->
+    <div class="footer">
+      <div>
+        Monthly Performance Report prepared for <strong>Estime’s Café | Breakfast, Brunch &amp; Lunch</strong>
+      </div>
+      <div>
+        Period: <strong>November 2026</strong> • Colonia, NJ • Developed by <strong>iSearch Digital</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR IMAGE ZOOM -->
+  <div id="imageModal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Expanded View">
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imageModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

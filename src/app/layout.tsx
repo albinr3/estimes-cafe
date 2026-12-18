@@ -27,9 +27,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.estimescafe.com"),
+  other: {
+    "business-profile-verification": "lvG3kQ-oJemklKwZyKiJKrOw_6mgw18iXVYZMk_x7NI",
+  },
   title: "Estime's Café - Breakfast, Brunch & Lunch | Colonia, NJ",
   description:
-    "Handcrafted breakfast, weekend brunch, and lunch in Colonia, NJ. Chef Duke Estime pairs American comfort classics with Haitian & Caribbean spices at 238 Inman Ave.",
+    "Enjoy breakfast, weekend brunch, and lunch in Colonia, Woodbridge Township, NJ. Discover Chef Duke's comfort food with Haitian and Caribbean flavors.",
   keywords: [
     "breakfast near me",
     "best brunch near me",

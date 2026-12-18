@@ -20,8 +20,8 @@ export default function Hero() {
           </h1>
 
           <p className="font-serif text-base sm:text-lg text-[#48423c] leading-relaxed max-w-xl mb-8">
-            A neighborhood kitchen serving buttermilk pancakes, brioche French toast, and fresh lunch
-            with Haitian and Caribbean spices. Cooked to order every morning by Chef Duke Estime.
+            Join us in Colonia, Woodbridge Township, for Lemon Ricotta Pancakes, Amaretto French toast,
+            and fresh lunch with Haitian and Caribbean spices. Cooked to order by Chef Duke Estime.
           </p>
 
           {/* Action CTAs */}

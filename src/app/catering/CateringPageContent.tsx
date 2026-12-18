@@ -448,6 +448,15 @@ export default function CateringPageContent() {
         </div>
       </section>
 
+      <nav aria-label="Catering menu sections" className="border-b border-brand-line bg-brand-paper py-5">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-wider text-brand-green">
+          <a className="hover:text-brand-gold" href="#breakfast-trays">Breakfast Trays</a>
+          <a className="hover:text-brand-gold" href="#brunch-packages">Brunch Packages</a>
+          <a className="hover:text-brand-gold" href="#platter-catalog">Party Trays</a>
+          <a className="hover:text-brand-gold" href="#inquiry-form">Request a Quote</a>
+        </div>
+      </nav>
+
       {/* Value Pillars Bar */}
       <section className="bg-brand-cream border-b border-brand-line py-8">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -551,7 +560,7 @@ export default function CateringPageContent() {
           </div>
 
           <div className="space-y-16">
-            {[...CATERING_PLATTERS.slice(1), ...CATERING_PLATTERS.slice(0, 1)].map((cat) => (
+            {CATERING_PLATTERS.map((cat) => (
               <article key={cat.id} id={cat.id} className="scroll-mt-24">
                 <div className="text-center max-w-2xl mx-auto mb-7">
                   <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-brand-gold block mb-2">
@@ -611,7 +620,7 @@ export default function CateringPageContent() {
             <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-brand-gold-light block mb-3">For offices and teams</span>
             <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal">Office Lunch &amp; Corporate Catering</h2>
             <p className="font-serif text-base text-brand-cream/85 leading-relaxed mt-4 max-w-xl">
-              Keep meetings moving with chef-made lunch trays delivered to your Central NJ office. Build a spread of pastas, proteins, salads, and Caribbean favorites for teams of 10 to 100+ guests.
+              Planning a meeting or celebration? Explore breakfast trays, pastas, proteins, salads, and Caribbean favorites. Tell us your guest count and event details when requesting a quote so we can discuss options and availability.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

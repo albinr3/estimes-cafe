@@ -5,9 +5,9 @@ import { BUSINESS_NAP_NAME } from "@/lib/business";
 import CateringPageContent from "./CateringPageContent";
 
 export const metadata: Metadata = {
-  title: "Brunch Catering Menu & Party Trays | Colonia & Woodbridge NJ | Estime's Café",
+  title: "Breakfast & Brunch Catering | Estime's Café, NJ",
   description:
-    "Order chef-crafted breakfast & brunch catering in Colonia & Woodbridge, NJ. Trays of lemon ricotta pancakes, brioche French toast, eggs, meats & corporate lunch packages.",
+    "Explore breakfast and brunch trays, party platters, and catering for meetings and celebrations in Colonia and Woodbridge, NJ. Request a quote.",
   keywords: [
     "brunch catering menu",
     "brunch catering menus",

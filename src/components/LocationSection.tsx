@@ -17,6 +17,11 @@ export default function LocationSection() {
                 Visit Estime&apos;s Café in Colonia, NJ
               </h2>
 
+              <p className="font-serif text-sm text-[#48423c] leading-relaxed mb-6">
+                Find us on Inman Avenue in Colonia, part of Woodbridge Township, for breakfast,
+                weekend brunch, and lunch.
+              </p>
+
               <div className="space-y-6">
                 {/* Address */}
                 <div className="flex items-start gap-4">
