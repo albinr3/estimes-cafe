@@ -1,3 +1,2 @@
-2026/11/19-16:59:33.046 8a30 Reusing MANIFEST C:\Users\Albin Rodríguez\Documents\Estime Cafe\tmp\pdfs\chrome-profile\Default\Local Storage\leveldb/MANIFEST-000001
-2026/11/19-16:59:33.047 8a30 Recovering log #3
-2026/11/19-16:59:33.054 8a30 Reusing old log C:\Users\Albin Rodríguez\Documents\Estime Cafe\tmp\pdfs\chrome-profile\Default\Local Storage\leveldb/000003.log 
+2026/12/20-08:39:46.695 87f4 Creating DB C:\Users\Albin Rodriguez\Documents\estimes-cafe\tmp\pdfs\chrome-profile\Default\Local Storage\leveldb since it was missing.
+2026/12/20-08:39:46.763 87f4 Reusing MANIFEST C:\Users\Albin Rodriguez\Documents\estimes-cafe\tmp\pdfs\chrome-profile\Default\Local Storage\leveldb/MANIFEST-000001
